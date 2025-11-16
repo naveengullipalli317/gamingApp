@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@100;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+#bg-video {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+body {
+    color: white;
+    font-family: 'Avenir Next LT Pro', sans-serif;
+    letter-spacing: 1px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-repeat: repeat;
+}
+
+.pyramid-loader {
+    width: 100px;
+    height: 100px;
+    position: relative;
+    display: block;
+    transform-style: preserve-3d;
+    transform: rotateX(-20deg);
+}
+
+.wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    animation: spin 2s ease-in-out infinite;
+}
+
+@keyframes spin {
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+.pyramid-loader .wrapper .side {
+    width: 100%;
+    height: calc(100% * 167 / 240);
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    transform-origin: center top;
+    /* you can choose any gradient or color you want */
+    background: conic-gradient(from 0deg, #00ffcc, #00c896, #007e7e, #00ffcc);
+}
+
+.pyramid-loader .wrapper .side1 {
+    transform: rotateZ(-45deg) rotateY(90deg);
+}
+
+.pyramid-loader .wrapper .side2 {
+    transform: rotateZ(45deg) rotateY(90deg);
+}
+
+.pyramid-loader .wrapper .side3 {
+    transform: rotateX(45deg);
+}
+
+.pyramid-loader .wrapper .side4 {
+    transform: rotateX(-45deg);
+}
+
+.pyramid-loader .wrapper .side5 {
+    transform: rotateZ(-45deg) rotateY(90deg) rotateX(180deg);
+    top: 148%;
+}
+
+.pyramid-loader .wrapper .side6 {
+    transform: rotateZ(45deg) rotateY(90deg) rotateX(180deg);
+    top: 148%;
+}
+
+.pyramid-loader .wrapper .side7 {
+    transform: rotateX(45deg) rotateX(180deg);
+    top: 148%;
+}
+
+.pyramid-loader .wrapper .side8 {
+    transform: rotateX(-45deg) rotateX(180deg);
+    top: 148%;
+}
+
+.pyramid-loader .wrapper .shadow {
+    width: 66%;
+    height: 66%;
+    position: absolute;
+    top: 55%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: auto;
+    transform: rotateX(90deg) translateZ(-40px);
+    background: #00c896;
+    filter: blur(20px);
+}
+
+
+.bg-golden {
+    background: #D2AE47;
+}
+
+.golden-text {
+    background: linear-gradient(90deg, #AE8625 0%, #F7EF8A 24.76%, #D2AE47 49.52%, #EDC967 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    /* for Firefox */
+    color: transparent;
+}
+
+.main-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 32px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+
+    background: linear-gradient(90deg, #AE8625 0%, #F7EF8A 24.76%, #D2AE47 49.52%, #EDC967 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+
+    text-shadow:
+        9px 9px 2px rgba(255, 255, 255, 0.12),
+        10px 10px 2px rgba(255, 255, 255, 0.05);
+
+    /* Medium screens (768px and above) */
+    @media (min-width: 768px) {
+        font-size: 48px;
+    }
+
+    /* Large screens (1024px and above) */
+    @media (min-width: 1024px) {
+        font-size: 64px;
+    }
+}
+
+.description {
+    font-family: Montserrat !important;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 20px;
+    leading-trim: NONE;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.sub-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-weight: 700;
+    font-style: normal;
+    /* Bold is handled by font-weight */
+    font-size: 32px;
+    /* Default for mobile */
+    letter-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+
+    color: rgba(207, 255, 255, 1);
+
+    text-shadow:
+        9px 9px 2px rgba(207, 255, 255, 0.15),
+        10px 10px 2px rgba(207, 255, 255, 0.05);
+}
+
+.footer-title {
+    font-family: "Cinzel Decorative', serif" !important;
+    color: white;
+}
+
+.trivium-triangle {
+    position: relative;
+    width: 0;
+    height: 0;
+    border-left: 22px solid transparent;
+    border-right: 22px solid transparent;
+    border-bottom: 38px solid white;
+    border-radius: 2px;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+}
+
+.trivium-triangle::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: -16px;
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-bottom: 27px solid black;
+    /* inner fill (same as bg) */
+}
+
+/* optional cross lines inside */
+.trivium-triangle::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -0.5px;
+    width: 1px;
+    height: 28px;
+    background: white;
+    transform: rotate(0deg);
+}
+
+.footer-title {
+    font-family: "Cinzel Decorative", serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+.footer-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 25.6px;
+    letter-spacing: 0;
+    vertical-align: middle;
+}
+
+.footer-title {
+    font-family: 'Cinzel Decorative', serif !important;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.subtitle {
+    font-family: 'Avenir Next LT Pro', sans-serif !important;
+    color: rgba(255, 255, 255, 0.85);
+    /* letter-spacing: 0.1em; */
+    margin-top: 0.5rem;
+}

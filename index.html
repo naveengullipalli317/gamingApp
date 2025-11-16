@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vite + React</title>
+
+  <style>
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+
+    #mute-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 20;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+    }
+
+    #mute-btn:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.08);
+    }
+
+    #mute-btn.playing::after {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <video autoplay muted loop id="bg-video">
+    <source src="/starBg.mp4" type="video/mp4" />
+  </video>
+
+  <audio id="bg-music" preload="auto" loop>
+    <source src="/mainMusic.mp3" type="audio/mpeg" />
+  </audio>
+
+  <button id="mute-btn" title="Toggle background music">🔊</button>
+
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+
+  <script>
+    const audio = document.getElementById("bg-music");
+    const muteBtn = document.getElementById("mute-btn");
+
+    // Fade-in audio
+    const fadeInAudio = () => {
+      audio.volume = 0;
+      const target = 0.15;
+      const steps = 20;
+      let i = 0;
+      const fade = setInterval(() => {
+        i++;
+        audio.volume = (target / steps) * i;
+        if (i >= steps) clearInterval(fade);
+      }, 100);
+    };
+
+    // Start music
+    const startMusic = async () => {
+      try {
+        audio.muted = false;
+        await audio.play();
+        muteBtn.classList.add("playing");
+        muteBtn.textContent = "🔊";
+        fadeInAudio();
+      } catch (err) {
+        console.warn("Autoplay blocked:", err);
+      }
+    };
+
+    // Try autoplay on load
+    window.addEventListener("load", startMusic);
+
+    // Fixed toggle logic
+    muteBtn.addEventListener("click", () => {
+      if (audio.muted || audio.paused) {
+        audio.muted = false;
+        audio.play();
+        muteBtn.textContent = "🔊";
+        muteBtn.classList.add("playing");
+      } else {
+        audio.muted = true;
+        muteBtn.textContent = "🔇";
+        muteBtn.classList.remove("playing");
+      }
+    });
+
+    // Resume playback if blocked
+    document.addEventListener("click", () => {
+      if (audio.paused && !audio.muted) {
+        startMusic();
+      }
+    });
+  </script>
+</body>
+
+</html>
